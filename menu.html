@@ -1,0 +1,1541 @@
+﻿<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF4EB">
+  <meta name="description" content="Browse Délisse Tiramisu's classic cups, sharing boxes and celebration sizes. Freshly made in Pune.">
+  <title>Our Menu — Délisse Tiramisu</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #FAF4EB;
+      --surface: #FFFDF9;
+      --surface-soft: #F3E9DC;
+      --soft: #F3E9DC;
+      --ink: #33180C;
+      --ink-soft: #624C3D;
+      --muted: #624C3D;
+      --cocoa: #482515;
+      --tan: #C8AD90;
+      --wine: #7C292E;
+      --line: rgba(72,37,21,.16);
+      --shadow: 0 1.5rem 4rem rgba(51,24,12,.1);
+      --red: #B4232D;
+      --white: #FFFFFF;
+      --frame-width: 1.5rem;
+      --frame: 1.5rem;
+      --header-height: 4.5rem;
+      --header: 4.5rem;
+      --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath fill='%23FFFFFF' d='M0 0h36v36H0z'/%3E%3Cpath fill='%23B4232D' d='M0 0h18v18H0zm18 18h18v18H18z'/%3E%3C/svg%3E");
+    }
+    html[data-theme="night"] {
+      color-scheme: dark;
+      --page: #1D130F;
+      --surface: #291C16;
+      --surface-soft: #35251C;
+      --soft: #35251C;
+      --ink: #FFF7ED;
+      --ink-soft: #D7C2AE;
+      --muted: #D7C2AE;
+      --cocoa: #F2DFCA;
+      --tan: #B08D6B;
+      --line: rgba(255,247,237,.15);
+      --shadow: 0 1.5rem 4rem rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 1rem); overflow-x: clip; }
+    body {
+      margin: 0;
+      padding-inline: var(--frame-width);
+      overflow-x: clip;
+      max-width: 100%;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 1rem/1.65 "DM Sans", sans-serif;
+      transition: background .3s ease, color .3s ease;
+    }
+    body.drawer-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    :focus-visible { outline: 3px solid #B54635; outline-offset: 3px; }
+    .container { width: min(74rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    h1, h2, h3, .wordmark { font-family: "Playfair Display", Georgia, serif; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); font-weight: 400; letter-spacing: -.05em; line-height: 1.05; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 400; line-height: 1.15; letter-spacing: -.035em; }
+    .eyebrow {
+      margin-bottom: .75rem;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    /* Side ribbons */
+    .side-ribbon {
+      position: fixed;
+      z-index: 25;
+      inset-block: 0;
+      width: var(--frame-width);
+      pointer-events: none;
+      background-color: var(--white);
+      background-image: var(--pattern);
+      background-size: 32px 32px;
+      background-position: 0 0;
+    }
+    .side-ribbon.left { left: 0; }
+    .side-ribbon.right { right: 0; }
+
+    /* Header styling strictly overrides transparent studio styles on menu page */
+    .site-header, header.site-header {
+      position: sticky !important;
+      top: 0 !important;
+      inset-inline: 0 !important;
+      margin: 0 !important;
+      z-index: 50 !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--line) !important;
+      border-radius: 0 !important;
+      background: color-mix(in srgb, var(--page) 96%, transparent) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      box-shadow: 0 4px 20px rgba(51, 24, 12, 0.06) !important;
+      color: var(--ink) !important;
+    }
+    .site-header .nav-wrap {
+      width: min(74rem, calc(100% - 2.5rem));
+      min-height: var(--header-height);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .site-header .brand {
+      position: relative !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: .85rem !important;
+      padding-left: 0 !important;
+      text-decoration: none !important;
+      color: inherit !important;
+    }
+    .site-header .brand-seal {
+      position: relative !important;
+      inset: auto !important;
+      transform: none !important;
+      width: 3.6rem !important;
+      height: 3.6rem !important;
+      flex: 0 0 3.6rem !important;
+      padding: 0 !important;
+      border: 1.5px solid var(--tan) !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      background: var(--surface) !important;
+      box-shadow: 0 .2rem .6rem rgba(51, 24, 12, .12) !important;
+    }
+    .site-header .brand-seal img {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+    .site-header .brand-copy {
+      display: grid !important;
+      line-height: 1.12 !important;
+    }
+    .site-header .wordmark {
+      font-size: 1.5rem !important;
+      font-weight: 600 !important;
+      color: var(--ink) !important;
+    }
+    .site-header .brand-line {
+      margin-top: .15rem !important;
+      color: var(--muted) !important;
+      font-size: .62rem !important;
+      letter-spacing: .15em !important;
+      text-transform: uppercase !important;
+    }
+    .site-header .nav-links {
+      display: flex !important;
+      align-items: center !important;
+      gap: clamp(.75rem, 1.8vw, 1.5rem) !important;
+    }
+    .site-header .nav-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--muted) !important;
+      font-size: .82rem;
+      font-weight: 600;
+      text-decoration: none;
+      position: relative;
+      transition: color .2s ease;
+    }
+    .site-header .nav-links a:hover,
+    .site-header .nav-links a[aria-current="page"] {
+      color: var(--ink) !important;
+    }
+    .site-header .nav-links a[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--cocoa);
+      border-radius: 2px;
+    }
+    .site-header .nav-actions {
+      display: flex !important;
+      align-items: center !important;
+      gap: .65rem !important;
+    }
+    .button, .icon-button, .menu-toggle {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      padding: .6rem 1.1rem;
+      border: 1px solid var(--cocoa);
+      border-radius: 999px;
+      background: var(--cocoa);
+      color: var(--page);
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 .4rem 1.2rem rgba(51,24,12,.18);
+    }
+    .icon-button, .menu-toggle {
+      min-width: 42px;
+      padding: .5rem .85rem;
+      border-color: var(--line) !important;
+      background: var(--surface) !important;
+      color: var(--ink) !important;
+    }
+    .icon-button:hover, .menu-toggle:hover {
+      background: var(--soft) !important;
+    }
+    .menu-toggle { display: none; font-size: 1.2rem; }
+    .cart-button {
+      position: relative;
+      background: var(--cocoa) !important;
+      color: var(--page) !important;
+      border-color: var(--cocoa) !important;
+    }
+    .cart-count {
+      min-width: 1.25rem;
+      height: 1.25rem;
+      padding: 0 .25rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--page);
+      color: var(--cocoa);
+      font-size: .7rem;
+      font-weight: 800;
+    }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      display: none;
+      padding: .75rem 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--page);
+    }
+    .mobile-nav.open { display: grid; gap: .25rem; }
+    .mobile-nav a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      z-index: 999;
+      top: .75rem;
+      left: .75rem;
+      padding: .8rem 1rem;
+      transform: translateY(-160%);
+      border-radius: .5rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* Menu Hero */
+    .menu-hero {
+      position: relative;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0 2rem;
+      text-align: center;
+    }
+    .menu-hero h1 {
+      max-width: 48rem;
+      margin: .4rem auto 1rem;
+    }
+    .menu-hero h1 em { color: var(--muted); font-style: italic; }
+    .menu-hero p.hero-desc {
+      max-width: 42rem;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* Collection Section */
+    .collection {
+      padding: 1rem 0 clamp(4rem, 8vw, 6rem);
+    }
+
+    /* B2C Spotlight Box */
+    .b2c-spotlight {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 2rem;
+      align-items: center;
+      margin: 0 auto 2.5rem;
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      border: 1.5px solid var(--tan);
+      border-radius: 1.25rem;
+      background: var(--surface);
+      box-shadow: 0 .8rem 2.5rem rgba(51, 24, 12, .06);
+    }
+    .b2c-pill {
+      display: inline-block;
+      margin-bottom: .75rem;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--cocoa);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .b2c-spotlight-copy h2 {
+      margin-bottom: .75rem;
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+    }
+    .b2c-spotlight-copy p {
+      margin-bottom: 1.25rem;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.7;
+    }
+    .b2c-spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .85rem;
+    }
+    .b2c-spotlight-media {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: .85rem;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    .b2c-spotlight-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .b2c-spotlight:hover .b2c-spotlight-media img {
+      transform: scale(1.04);
+    }
+
+    /* Filter Bar */
+    .menu-filter-section {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .filter-header {
+      margin-bottom: 1rem;
+    }
+    .filter-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.6rem;
+      margin-bottom: .3rem;
+    }
+    .filter-sub {
+      color: var(--muted);
+      font-size: .85rem;
+      margin: 0;
+    }
+    .menu-filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .35rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: 0 4px 14px rgba(51, 24, 12, .04);
+    }
+    .filter-tab {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .5rem 1.25rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 700;
+      transition: transform .15s ease;
+    }
+    .filter-tab:hover {
+      color: var(--ink);
+      background: var(--soft);
+    }
+    .filter-tab.is-active {
+      background: var(--cocoa);
+      color: var(--page);
+      box-shadow: 0 4px 12px rgba(72, 37, 21, .25);
+    }
+    .diet-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .diet-dot.veg {
+      background: #1E7E34;
+      box-shadow: 0 0 0 2px rgba(30, 126, 52, .25);
+    }
+    .diet-dot.non-veg {
+      background: #A62B2B;
+      box-shadow: 0 0 0 2px rgba(166, 43, 43, .25);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(51, 24, 12, .12);
+      border-color: var(--tan);
+    }
+    .product-image {
+      aspect-ratio: 4/3.2;
+      overflow: hidden;
+      background: var(--soft);
+      position: relative;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+    }
+    .product-card:hover .product-image img {
+      transform: scale(1.06);
+    }
+    .product-diet-badge {
+      position: absolute;
+      top: .75rem;
+      right: .75rem;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .25rem .65rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+    .product-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+    }
+    .card-size {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: .25rem;
+    }
+    .product-card h3 {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      margin-bottom: .45rem;
+    }
+    .card-pricing {
+      margin-bottom: .6rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--cocoa);
+    }
+    .card-pricing span {
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .product-card p {
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    /* Card Details / Customise dropdown */
+    .card-details {
+      margin-top: auto;
+      margin-bottom: 1rem;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: var(--page);
+      font-size: .75rem;
+    }
+    .card-details summary {
+      cursor: pointer;
+      padding: .45rem .65rem;
+      font-weight: 700;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-details summary::-webkit-details-marker { display: none; }
+    .card-details summary::after { content: "+"; font-size: .95rem; font-weight: 700; color: var(--muted); }
+    .card-details[open] summary::after { content: "−"; }
+    .card-details-body {
+      padding: .55rem .65rem .65rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: .45rem;
+    }
+    .card-details-body label {
+      display: grid;
+      gap: .2rem;
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .card-details-body select,
+    .card-details-body input {
+      width: 100%;
+      min-height: 34px;
+      padding: .25rem .45rem;
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .72rem;
+    }
+
+    /* Card Action Row */
+    .card-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem;
+      margin-top: .5rem;
+    }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background .15s ease;
+    }
+    .qty-btn:hover { background: var(--soft); }
+    .qty-num {
+      min-width: 1.75rem;
+      text-align: center;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .add-to-cart-btn {
+      flex: 1;
+      min-height: 38px;
+      padding: .5rem .85rem;
+      font-size: .78rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      z-index: 900;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 3.75rem;
+      height: 3.75rem;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(31,122,69,.35);
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-4px);
+      background: #20BA5A;
+      box-shadow: 0 14px 34px rgba(31,122,69,.45);
+    }
+    .whatsapp-float svg {
+      width: 2.1rem;
+      height: 2.1rem;
+      fill: currentColor;
+    }
+
+    /* Cart Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 11, 7, .55);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, visibility .3s ease;
+    }
+    .backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .drawer {
+      position: fixed;
+      z-index: 105;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(480px, 100%);
+      background: var(--page);
+      box-shadow: -10px 0 40px rgba(0,0,0,.2);
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+    .drawer-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .drawer-head h2 { font-size: 1.4rem; margin: 0; }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .drawer-body {
+      padding: 1.5rem;
+      flex: 1;
+    }
+    .drawer-list {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: var(--surface);
+    }
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      border-radius: .5rem;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .cart-item-details { flex: 1; }
+    .cart-item-title { font-weight: 700; font-size: .95rem; margin-bottom: .25rem; }
+    .cart-item-diet { font-size: .72rem; color: var(--muted); margin-bottom: .35rem; }
+    .cart-item-price { font-weight: 700; color: var(--cocoa); font-size: .9rem; }
+    .cart-subtotal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-radius: .75rem;
+      background: var(--soft);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .customer-form {
+      display: grid;
+      gap: .85rem;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: var(--surface);
+    }
+    .customer-form h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
+    .customer-form label {
+      display: grid;
+      gap: .25rem;
+      font-size: .76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .customer-form input,
+    .customer-form select,
+    .customer-form textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: .65rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: var(--page);
+      color: var(--ink);
+      font: inherit;
+      font-size: .84rem;
+    }
+    .customer-form .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+    }
+    .send-order-btn {
+      width: 100%;
+      min-height: 48px;
+      font-size: .92rem;
+      margin-top: .5rem;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      z-index: 1000;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      max-width: min(24rem, calc(100vw - 3rem));
+      padding: .85rem 1.25rem;
+      border-radius: .65rem;
+      background: var(--cocoa);
+      color: var(--page);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      font-size: .88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .3s ease, transform .3s ease;
+      pointer-events: none;
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 4rem 0 2.5rem;
+      background: var(--page);
+      margin-top: 3rem;
+    }
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+    }
+    .footer-copy {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    /* Desktop cursor doodle */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button { cursor: url('./tiramisu-doodle.svg') 6 6, auto; }
+      input, textarea { cursor: text; }
+      select { cursor: pointer; }
+    }
+
+    /* Responsive */
+    .b2c-spotlight > *, .product-grid > *, .customer-form > * { min-width: 0; }
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .b2c-spotlight { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 900px) {
+      :root { --header-height: 4rem; --frame-width: .75rem; }
+      .site-header .nav-links { display: none !important; }
+      .menu-toggle { display: inline-flex !important; }
+      .site-header .nav-wrap { width: calc(100% - 1.25rem); gap: .5rem; }
+      .site-header .brand { gap: .6rem !important; min-width: 0; }
+      .site-header .brand-seal { width: 3rem !important; height: 3rem !important; flex: 0 0 3rem !important; }
+      .site-header .wordmark { font-size: 1.25rem !important; }
+      .site-header .brand-line { font-size: .52rem !important; }
+      .site-header .nav-actions { gap: .4rem !important; flex-shrink: 0; }
+    }
+    @media (min-width: 901px) {
+      .mobile-nav.open { display: none !important; }
+    }
+    @media (max-width: 580px) {
+      :root { --frame-width: .55rem; }
+      .container { width: calc(100% - 1.2rem); }
+      .side-ribbon { background-size: 20px 20px; }
+      .site-header .nav-wrap { width: calc(100% - 1rem); }
+      .site-header .brand-seal { width: 2.65rem !important; height: 2.65rem !important; flex: 0 0 2.65rem !important; }
+      .site-header .wordmark { font-size: 1.12rem !important; }
+      .site-header .brand-line { font-size: .46rem !important; letter-spacing: .12em !important; }
+      .icon-button, .menu-toggle { min-width: 38px; min-height: 38px; padding: .35rem .55rem; }
+      .icon-button .theme-label { display: none; }
+      .cart-button { min-height: 38px; padding: .35rem .7rem; font-size: .75rem; }
+      .b2c-pill { font-size: .64rem; letter-spacing: .08em; }
+      .product-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+      .customer-form .row { grid-template-columns: minmax(0, 1fr); }
+      .menu-filter-bar { width: 100%; border-radius: 1rem; }
+      .filter-tab { flex: 1 1 auto; justify-content: center; font-size: .78rem; padding: .45rem .75rem; }
+      .whatsapp-float { right: .85rem; bottom: .85rem; width: 3.1rem; height: 3.1rem; }
+      .whatsapp-float svg { width: 1.75rem; height: 1.75rem; }
+    }
+    @media (max-width: 350px) {
+      .site-header .brand-copy { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <span class="side-ribbon left" aria-hidden="true"></span>
+  <span class="side-ribbon right" aria-hidden="true"></span>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="nav-wrap container">
+      <a class="brand" href="./index.html" aria-label="Délisse Tiramisu home">
+        <span class="brand-seal"><img src="./logo.jpg" alt="Délisse circular lid emblem" width="1024" height="1024"></span>
+        <span class="brand-copy"><span class="wordmark">Délisse</span><span class="brand-line">Tiramisu</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html#story">Story</a>
+        <a href="./menu.html" aria-current="page">Menu</a>
+        <a href="./index.html#b2b">B2B &amp; Catering</a>
+        <a href="./index.html#gallery">Gallery</a>
+        <a href="./index.html#craft">About</a>
+        <a href="./index.html#reviews">Reviews</a>
+        <a href="./index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to night mode" aria-pressed="false"><span aria-hidden="true">☾</span> <span class="theme-label">Night</span></button>
+        <button class="button cart-button" id="open-cart" type="button" aria-label="Open bag, 0 items">Bag <span class="cart-count" id="cart-count">0</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="./index.html#story">Our story</a>
+      <a href="./menu.html">Menu</a>
+      <a href="./index.html#b2b">B2B &amp; Catering</a>
+      <a href="./index.html#gallery">Gallery</a>
+      <a href="./index.html#craft">About our craft</a>
+      <a href="./index.html#reviews">Reviews</a>
+      <a href="./index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main">
+    <section class="menu-hero">
+      <div class="container">
+        <p class="eyebrow">The Délisse collection</p>
+        <h1>A size for every<br><em>sweet occasion.</em></h1>
+        <p class="hero-desc">Fresh Veg (Eggless) &amp; Classic (Non-Veg) tiramisu, customisable to your taste—from tasting bites and B2C Celebration Boxes to B2B hospitality &amp; catering across Pune, PCMC, and surrounding towns.</p>
+      </div>
+    </section>
+
+    <section class="collection container" id="menu-list" aria-labelledby="collection-title">
+      <!-- B2C Celebration Spotlight -->
+      <div class="b2c-spotlight" id="b2c-celebration">
+        <div class="b2c-spotlight-copy">
+          <span class="b2c-pill">B2C Celebration Box · 1.2 kg · ₹1,699</span>
+          <h2>Made for home celebrations, birthdays &amp; thoughtful gifting.</h2>
+          <p>Our signature <strong>B2C Celebration Box (1.2 kg / 1200 g — ₹1,699)</strong> comes in <strong>Veg (Eggless)</strong> or <strong>Non-Veg (Classic)</strong>, with customisable espresso strength, sweetness, cocoa/topping finish, and an optional personalised message card.</p>
+          <div class="b2c-spotlight-actions">
+            <button class="button" type="button" id="customize-b2c-btn">Add 1.2 kg Celebration Box to Bag</button>
+            <a class="button" style="background: transparent; color: var(--cocoa); border-color: var(--cocoa);" href="https://wa.me/919270820213?text=Hello%20D%C3%A9lisse!%20I%27d%20like%20to%20order%20the%20Celebration%20Box%20(1.2%20kg%20%E2%80%94%20%E2%82%B91699)." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
+          </div>
+        </div>
+        <div class="b2c-spotlight-media">
+          <img src="./product-1200g.webp" alt="Délisse 1.2 kg Celebration Box" loading="lazy" width="800" height="600">
+        </div>
+      </div>
+
+      <!-- Filter Section -->
+      <div class="menu-filter-section">
+        <div class="filter-header">
+          <h2 class="filter-title" id="collection-title">Our tiramisu menu</h2>
+          <p class="filter-sub">Choose your dietary preference to filter all 4 signature sizes</p>
+        </div>
+        <div class="menu-filter-bar" role="tablist" aria-label="Filter menu by dietary preference">
+          <button class="filter-tab" data-filter="all" role="tab" aria-selected="false">All Tiramisu (4)</button>
+          <button class="filter-tab" data-filter="veg" role="tab" aria-selected="false"><span class="diet-dot veg"></span>Veg / Eggless</button>
+          <button class="filter-tab" data-filter="non-veg" role="tab" aria-selected="false"><span class="diet-dot non-veg"></span>Classic (Non-Veg)</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="product-grid">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your Délisse Bag (<span id="cart-item-count">0</span>)</h2>
+      <button class="drawer-close" id="close-cart" aria-label="Close bag">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-list" id="drawer-list">
+        <p style="color: var(--muted); text-align: center; margin: 2rem 0;">Your bag is currently empty.</p>
+      </div>
+
+      <div class="cart-subtotal-bar" id="cart-subtotal-bar" style="display: none;">
+        <span>Estimated Subtotal</span>
+        <strong id="cart-subtotal-val">₹0</strong>
+      </div>
+
+      <form class="customer-form" id="customer-form" style="display: none;">
+        <h3>Delivery Details</h3>
+        <label for="customer-name">Full name *<input id="customer-name" name="name" required placeholder="Your full name"></label>
+        <label for="customer-phone">WhatsApp phone number *<input id="customer-phone" name="phone" type="tel" required placeholder="10-digit mobile number"></label>
+        <div class="row">
+          <label for="customer-building">Flat / building / street *<input id="customer-building" name="building" required placeholder="Building or house"></label>
+          <label for="customer-area">Area / locality *<input id="customer-area" name="area" required placeholder="e.g. Koregaon Park, Baner, Kothrud"></label>
+        </div>
+        <div class="row">
+          <label for="customer-city">City / town *<input id="customer-city" name="city" value="Pune" required placeholder="Pune / PCMC"></label>
+          <label for="customer-pin">PIN code<input id="customer-pin" name="pin" maxlength="6" placeholder="6-digit PIN"></label>
+        </div>
+        <label for="customer-notes">Preferred date, time or special instructions<textarea id="customer-notes" name="notes" rows="2" placeholder="e.g. Delivery on Friday evening, personal card message, etc."></textarea></label>
+        <button class="button send-order-btn" id="send-order" type="submit">Place Order via WhatsApp</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toast Message -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Item added to bag!</div>
+
+  <!-- Floating WhatsApp Action -->
+  <a class="whatsapp-float" href="https://wa.me/919270820213?text=Hello%20D%C3%A9lisse!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat with Délisse on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.02 8.76 3.02 15.84c0 2.27.6 4.49 1.75 6.43L3 29l6.96-1.77a13.08 13.08 0 0 0 6.08 1.5h.01C23.22 28.73 29 22.96 29 15.88S23.22 3 16.04 3Zm7.7 18.22c-.33.91-1.92 1.74-2.68 1.85-.68.1-1.55.15-2.5-.15-.58-.18-1.33-.43-2.28-.84-4.01-1.73-6.62-5.75-6.82-6.02-.2-.27-1.63-2.17-1.63-4.14 0-1.96 1.03-2.93 1.39-3.33.36-.4.79-.5 1.06-.5h.76c.24.01.57-.09.89.68.33.79 1.12 2.75 1.22 2.95.1.2.16.43.03.7-.13.26-.2.43-.39.66-.2.23-.41.51-.59.68-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.51 1.34 2.78 1.76 3.17 1.96.39.2.62.16.85-.1.23-.26 1-1.16 1.26-1.56.26-.39.53-.33.89-.2.36.13 2.28 1.08 2.67 1.28.39.2.65.29.75.46.1.17.1.99-.23 1.9Z"/></svg>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <span class="brand-seal" style="width: 2.8rem; height: 2.8rem; display: inline-block; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--tan);"><img src="./logo.jpg" alt="Délisse emblem" style="width: 100%; height: 100%; object-fit: cover;"></span>
+        <div>
+          <strong style="font-family: 'Playfair Display', serif; font-size: 1.2rem; display: block;">Délisse Tiramisu</strong>
+          <span style="font-size: .65rem; color: var(--muted); letter-spacing: .12em; text-transform: uppercase;">Un Capolavoro Italiano · Pune</span>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 Délisse Tiramisu. Handcrafted with authentic Italian tradition in Pune &amp; PCMC.</p>
+    </div>
+  </footer>
+
+  <script src="./order-utils.js"></script>
+  <script>
+    // 4 Official Products with verified image assets
+    const products = [
+      {
+        id: 1,
+        name: "Classic Tiramisu Cup",
+        size: "150 g",
+        price: 149,
+        img: "./product-250g.webp",
+        desc: "Individual open dessert cup with layered mascarpone cream, espresso Savoiardi, and rich Dutch cocoa.",
+        types: ["all", "veg", "non-veg"]
+      },
+      {
+        id: 2,
+        name: "Square Treat Box",
+        size: "250 g",
+        price: 249,
+        img: "./product-150g.webp",
+        desc: "Sealed square treat box with signature gingham ribbon & logo, rich cream and deep espresso soak.",
+        types: ["all", "veg", "non-veg"]
+      },
+      {
+        id: 3,
+        name: "Artisan Tiramisu Tin",
+        size: "500 g",
+        price: 799,
+        img: "./product-500g.webp",
+        desc: "Our iconic round vintage Italian tin, ideal for small family dinners and intimate gatherings (serves 3–4).",
+        types: ["all", "veg", "non-veg"]
+      },
+      {
+        id: 4,
+        name: "Celebration Box",
+        size: "1.2 kg",
+        price: 1699,
+        img: "./product-1200g.webp",
+        desc: "Grand rectangular party tin made for birthdays, celebrations, dinner tables, and gifting (serves 8–10).",
+        types: ["all", "veg", "non-veg"]
+      }
+    ];
+
+    const DIET_OPTIONS = ["Veg (Eggless)", "Non-Veg (Classic)"];
+    const COFFEE_OPTIONS = ["Classic Espresso", "Bold Roast", "Mild Roast"];
+    const SWEETNESS_OPTIONS = ["Classic Italian", "Less Sweet"];
+    const TOPPING_OPTIONS = ["Classic Dutch Cocoa", "Dark Chocolate Curls", "Hazelnut Dust"];
+
+    function esc(text) {
+      return String(text ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    // State
+    let currentFilter = "all"; // "all" | "veg" | "non-veg"
+    const cardQuantities = new Map(products.map(p => [p.id, 1]));
+    const cardConfigs = new Map(products.map(p => [p.id, {
+      diet: "Veg (Eggless)",
+      coffee: "Classic Espresso",
+      sweetness: "Classic Italian",
+      topping: "Classic Dutch Cocoa",
+      note: "",
+      open: false
+    }]));
+    const cart = new Map(); // key -> { product, quantity, diet, coffee, sweetness, topping, note }
+
+    // DOM Elements
+    const gridEl = document.getElementById("product-grid");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+    const drawerEl = document.getElementById("drawer");
+    const backdropEl = document.getElementById("backdrop");
+    const openCartBtn = document.getElementById("open-cart");
+    const closeCartBtn = document.getElementById("close-cart");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartItemCountEl = document.getElementById("cart-item-count");
+    const drawerListEl = document.getElementById("drawer-list");
+    const cartSubtotalBar = document.getElementById("cart-subtotal-bar");
+    const cartSubtotalVal = document.getElementById("cart-subtotal-val");
+    const customerForm = document.getElementById("customer-form");
+    const toastEl = document.getElementById("toast");
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const menuToggleBtn = document.getElementById("menu-toggle");
+    const mobileNav = document.getElementById("mobile-nav");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+    }
+
+    function saveBag() {
+      try {
+        const serialized = Array.from(cart.values()).map(item => ({
+          id: item.product.id,
+          quantity: item.quantity,
+          dietary: item.diet,
+          coffee: item.coffee,
+          sweetness: item.sweetness,
+          topping: item.topping,
+          customNote: item.note
+        }));
+        localStorage.setItem("delisse-studio-bag", JSON.stringify(serialized));
+      } catch {
+        /* localStorage may be disabled on file:// in strict browser profiles */
+      }
+    }
+
+    function loadBag() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("delisse-studio-bag") || "[]");
+        if (!Array.isArray(saved)) return;
+        saved.forEach(entry => {
+          const isPair = Array.isArray(entry);
+          const id = isPair ? entry[0] : entry?.id;
+          const quantity = isPair ? entry[1] : entry?.quantity;
+          const product = products.find(p => p.id === id);
+          if (!product || !Number.isInteger(quantity) || quantity <= 0 || quantity > 99) return;
+          const diet = isPair ? "Veg (Eggless)" : (entry.dietary || "Veg (Eggless)");
+          const coffee = isPair ? "Classic Espresso" : (entry.coffee || "Classic Espresso");
+          const sweetness = isPair ? "Classic Italian" : (entry.sweetness || "Classic Italian");
+          const topping = isPair ? "Classic Dutch Cocoa" : (entry.topping || "Classic Dutch Cocoa");
+          const note = isPair ? "" : String(entry.customNote || "").trim().slice(0, 80);
+          const key = `${id}|${diet}|${coffee}|${sweetness}|${topping}|${note}`;
+          cart.set(key, { product, quantity, diet, coffee, sweetness, topping, note });
+        });
+      } catch {
+        /* ignore malformed or inaccessible storage */
+      }
+    }
+
+    // Filter handling
+    filterTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        filterTabs.forEach(t => {
+          t.classList.remove("is-active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("is-active");
+        tab.setAttribute("aria-selected", "true");
+        currentFilter = tab.dataset.filter;
+
+        if (currentFilter === "veg") {
+          products.forEach(p => { cardConfigs.get(p.id).diet = "Veg (Eggless)"; });
+        } else if (currentFilter === "non-veg") {
+          products.forEach(p => { cardConfigs.get(p.id).diet = "Non-Veg (Classic)"; });
+        }
+
+        renderGrid();
+      });
+    });
+
+    // Check URL query param or hash for initial filter (e.g. ?filter=veg or #veg)
+    const urlFilter = new URLSearchParams(window.location.search).get("filter") || window.location.hash.replace("#", "");
+    if (urlFilter && ["veg", "non-veg", "all"].includes(urlFilter)) {
+      currentFilter = urlFilter;
+      if (currentFilter === "veg") products.forEach(p => { cardConfigs.get(p.id).diet = "Veg (Eggless)"; });
+      else if (currentFilter === "non-veg") products.forEach(p => { cardConfigs.get(p.id).diet = "Non-Veg (Classic)"; });
+    }
+    const initialTab = Array.from(filterTabs).find(t => t.dataset.filter === currentFilter) || filterTabs[0];
+    if (initialTab) {
+      initialTab.classList.add("is-active");
+      initialTab.setAttribute("aria-selected", "true");
+    }
+
+    // Render Product Cards
+    function renderGrid() {
+      const items = products.filter(p => currentFilter === "all" || p.types.includes(currentFilter));
+
+      gridEl.innerHTML = items.map(p => {
+        const qty = cardQuantities.get(p.id) || 1;
+        const cfg = cardConfigs.get(p.id);
+        const isVeg = cfg.diet.startsWith("Veg");
+
+        return `
+        <article class="product-card" id="card-${p.id}" data-product-id="${p.id}">
+          <div class="product-image">
+            <img src="${esc(p.img)}" alt="${esc(p.name)} - ${esc(p.size)}" loading="lazy" width="800" height="600">
+            <span class="product-diet-badge" id="badge-${p.id}">
+              <span class="diet-dot ${isVeg ? 'veg' : 'non-veg'}"></span>
+              <span class="badge-text">${esc(cfg.diet)}</span>
+            </span>
+          </div>
+          <div class="product-content">
+            <span class="card-size">${esc(p.size)}</span>
+            <h3>${esc(p.name)}</h3>
+            <div class="card-pricing">₹${p.price.toLocaleString("en-IN")} <span>/ ${esc(p.size)}</span></div>
+            <p>${esc(p.desc)}</p>
+
+            <details class="card-details"${cfg.open ? " open" : ""} data-pid="${p.id}">
+              <summary>Customise options</summary>
+              <div class="card-details-body">
+                <label>Dietary type
+                  <select data-pid="${p.id}" data-field="diet">
+                    ${DIET_OPTIONS.map(opt => `<option value="${esc(opt)}"${cfg.diet === opt ? " selected" : ""}>${opt.startsWith("Veg") ? "Veg (Eggless) 🟢" : "Classic (Non-Veg) 🔴"}</option>`).join("")}
+                  </select>
+                </label>
+                <label>Espresso roast
+                  <select data-pid="${p.id}" data-field="coffee">
+                    ${COFFEE_OPTIONS.map(opt => `<option value="${esc(opt)}"${cfg.coffee === opt ? " selected" : ""}>${esc(opt)}</option>`).join("")}
+                  </select>
+                </label>
+                <label>Sweetness
+                  <select data-pid="${p.id}" data-field="sweetness">
+                    ${SWEETNESS_OPTIONS.map(opt => `<option value="${esc(opt)}"${cfg.sweetness === opt ? " selected" : ""}>${esc(opt)}</option>`).join("")}
+                  </select>
+                </label>
+                <label>Top dusting
+                  <select data-pid="${p.id}" data-field="topping">
+                    ${TOPPING_OPTIONS.map(opt => `<option value="${esc(opt)}"${cfg.topping === opt ? " selected" : ""}>${esc(opt)}</option>`).join("")}
+                  </select>
+                </label>
+                <label>Personalised box note / message
+                  <input type="text" data-pid="${p.id}" data-field="note" value="${esc(cfg.note)}" placeholder="e.g. Happy Birthday Tina!" maxlength="80">
+                </label>
+              </div>
+            </details>
+
+            <div class="card-action-row">
+              <div class="qty-control" aria-label="Quantity for ${esc(p.name)}">
+                <button class="qty-btn" type="button" data-card-qty="${p.id}" data-delta="-1" aria-label="Decrease quantity">−</button>
+                <span class="qty-num" id="qty-${p.id}">${qty}</span>
+                <button class="qty-btn" type="button" data-card-qty="${p.id}" data-delta="1" aria-label="Increase quantity">+</button>
+              </div>
+              <button class="button add-to-cart-btn" type="button" data-add-product="${p.id}">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+        `;
+      }).join("");
+    }
+
+    // Event delegation on product grid (preserves <details> open state and all field inputs)
+    gridEl.addEventListener("toggle", (e) => {
+      const details = e.target.closest("details.card-details");
+      if (!details) return;
+      const pid = Number(details.dataset.pid);
+      if (cardConfigs.has(pid)) cardConfigs.get(pid).open = details.open;
+    }, true);
+
+    gridEl.addEventListener("change", (e) => {
+      const fieldEl = e.target.closest("[data-pid][data-field]");
+      if (!fieldEl) return;
+      const pid = Number(fieldEl.dataset.pid);
+      const field = fieldEl.dataset.field;
+      const cfg = cardConfigs.get(pid);
+      if (!cfg) return;
+      cfg[field] = fieldEl.value;
+
+      if (field === "diet") {
+        const badge = document.getElementById("badge-" + pid);
+        if (badge) {
+          const isVeg = cfg.diet.startsWith("Veg");
+          badge.querySelector(".diet-dot").className = `diet-dot ${isVeg ? "veg" : "non-veg"}`;
+          badge.querySelector(".badge-text").textContent = cfg.diet;
+        }
+      }
+    });
+
+    gridEl.addEventListener("input", (e) => {
+      const inputEl = e.target.closest('input[data-pid][data-field="note"]');
+      if (!inputEl) return;
+      const pid = Number(inputEl.dataset.pid);
+      const cfg = cardConfigs.get(pid);
+      if (cfg) cfg.note = inputEl.value;
+    });
+
+    gridEl.addEventListener("click", (e) => {
+      const qtyBtn = e.target.closest("[data-card-qty]");
+      if (qtyBtn) {
+        const pid = Number(qtyBtn.dataset.cardQty);
+        const delta = Number(qtyBtn.dataset.delta);
+        const cur = cardQuantities.get(pid) || 1;
+        const next = Math.max(1, Math.min(20, cur + delta));
+        cardQuantities.set(pid, next);
+        const span = document.getElementById("qty-" + pid);
+        if (span) span.textContent = next;
+        return;
+      }
+
+      const addBtn = e.target.closest("[data-add-product]");
+      if (addBtn) {
+        addProductToBag(Number(addBtn.dataset.addProduct));
+      }
+    });
+
+    function addProductToBag(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const qty = cardQuantities.get(productId) || 1;
+      const cfg = cardConfigs.get(productId);
+      const diet = cfg.diet;
+      const coffee = cfg.coffee;
+      const sweetness = cfg.sweetness;
+      const topping = cfg.topping;
+      const note = (cfg.note || "").trim();
+
+      const key = `${productId}|${diet}|${coffee}|${sweetness}|${topping}|${note}`;
+
+      if (cart.has(key)) {
+        const item = cart.get(key);
+        item.quantity = Math.min(99, item.quantity + qty);
+      } else {
+        cart.set(key, { product, quantity: qty, diet, coffee, sweetness, topping, note });
+      }
+
+      saveBag();
+      updateCartUI();
+      showToast(`Added ${qty} × ${product.name} to bag!`);
+    }
+
+    // B2C Spotlight Quick Add
+    document.getElementById("customize-b2c-btn")?.addEventListener("click", () => {
+      addProductToBag(4); // 1.2 kg celebration box
+      openCart();
+    });
+
+    // Cart Management
+    function updateCartUI() {
+      let totalCount = 0;
+      let subtotal = 0;
+      const items = Array.from(cart.entries());
+
+      if (items.length === 0) {
+        drawerListEl.innerHTML = `<p style="color: var(--muted); text-align: center; margin: 3rem 0;">Your bag is currently empty.</p>`;
+        cartSubtotalBar.style.display = "none";
+        customerForm.style.display = "none";
+        cartCountEl.textContent = "0";
+        cartItemCountEl.textContent = "0";
+        openCartBtn?.setAttribute("aria-label", "Open bag, 0 items");
+        return;
+      }
+
+      drawerListEl.innerHTML = items.map(([key, item]) => {
+        totalCount += item.quantity;
+        const lineTotal = item.product.price * item.quantity;
+        subtotal += lineTotal;
+
+        const isVeg = item.diet.startsWith("Veg");
+        return `
+        <div class="cart-item">
+          <img class="cart-item-img" src="${esc(item.product.img)}" alt="${esc(item.product.name)}">
+          <div class="cart-item-details">
+            <div class="cart-item-title">${esc(item.product.name)} (${esc(item.product.size)})</div>
+            <div class="cart-item-diet">
+              <span class="diet-dot ${isVeg ? 'veg' : 'non-veg'}"></span>
+              ${esc(item.diet)} · ${esc(item.coffee)} · ${esc(item.sweetness)} · ${esc(item.topping)}
+            </div>
+            ${item.note ? `<div style="font-size: .7rem; color: var(--muted); margin-bottom: .25rem;">Note: "${esc(item.note)}"</div>` : ''}
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: .5rem;">
+              <div class="qty-control">
+                <button class="qty-btn" type="button" data-cart-key="${esc(key)}" data-cart-delta="-1" aria-label="Decrease quantity of ${esc(item.product.name)}">−</button>
+                <span class="qty-num">${item.quantity}</span>
+                <button class="qty-btn" type="button" data-cart-key="${esc(key)}" data-cart-delta="1" aria-label="Increase quantity of ${esc(item.product.name)}">+</button>
+              </div>
+              <span class="cart-item-price">₹${lineTotal.toLocaleString("en-IN")}</span>
+            </div>
+          </div>
+        </div>
+        `;
+      }).join("");
+
+      cartCountEl.textContent = String(totalCount);
+      cartItemCountEl.textContent = String(totalCount);
+      openCartBtn?.setAttribute("aria-label", `Open bag, ${totalCount} item${totalCount === 1 ? "" : "s"}`);
+      cartSubtotalVal.textContent = `₹${subtotal.toLocaleString("en-IN")}`;
+      cartSubtotalBar.style.display = "flex";
+      customerForm.style.display = "grid";
+    }
+
+    drawerListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cart-key]");
+      if (!btn) return;
+      const key = btn.dataset.cartKey;
+      const delta = Number(btn.dataset.cartDelta);
+      if (!cart.has(key)) return;
+      const item = cart.get(key);
+      item.quantity += delta;
+      if (item.quantity <= 0) cart.delete(key);
+      saveBag();
+      updateCartUI();
+    });
+
+    function openCart() {
+      drawerEl.classList.add("is-open");
+      backdropEl.classList.add("is-open");
+      drawerEl.setAttribute("aria-hidden", "false");
+      document.body.classList.add("drawer-open");
+      closeCartBtn?.focus();
+    }
+
+    function closeCart() {
+      drawerEl.classList.remove("is-open");
+      backdropEl.classList.remove("is-open");
+      drawerEl.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("drawer-open");
+    }
+
+    openCartBtn?.addEventListener("click", openCart);
+    closeCartBtn?.addEventListener("click", closeCart);
+    backdropEl?.addEventListener("click", closeCart);
+
+    // Order Submission via WhatsApp
+    customerForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!customerForm.reportValidity()) return;
+      if (cart.size === 0) return;
+
+      const items = Array.from(cart.values()).map(it => ({
+        product: it.product,
+        quantity: it.quantity,
+        dietary: it.diet,
+        coffee: it.coffee,
+        sweetness: it.sweetness,
+        topping: it.topping,
+        customNote: it.note
+      }));
+
+      const details = {
+        name: document.getElementById("customer-name")?.value || "",
+        phone: document.getElementById("customer-phone")?.value || "",
+        building: document.getElementById("customer-building")?.value || "",
+        area: document.getElementById("customer-area")?.value || "",
+        city: document.getElementById("customer-city")?.value || "Pune",
+        state: "Maharashtra",
+        pin: document.getElementById("customer-pin")?.value || "",
+        addressType: "Home",
+        region: "Pune / PCMC",
+        notes: document.getElementById("customer-notes")?.value || ""
+      };
+
+      let message = "";
+      if (window.DelisseOrder && typeof window.DelisseOrder.buildMessage === "function") {
+        message = window.DelisseOrder.buildMessage(items, details);
+      } else {
+        const lines = items.map(i => `${i.quantity} × ${i.product.name} (${i.product.size}) [${i.dietary}]`);
+        message = `Hello Délisse! I'd like to place an order:\n\nName: ${details.name}\nPhone: ${details.phone}\nAddress: ${details.building}, ${details.area}, ${details.city} ${details.pin}\nNotes: ${details.notes}\n\nItems:\n${lines.join("\n")}\n\nPlease confirm availability and delivery charges.`;
+      }
+
+      const waUrl = `https://wa.me/919270820213?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Theme Toggle with sync across index.html & menu.html
+    function applyTheme(theme) {
+      const isNight = theme === "night";
+      document.documentElement.setAttribute("data-theme", isNight ? "night" : "day");
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(isNight));
+        themeToggleBtn.setAttribute("aria-label", `Switch to ${isNight ? "day" : "night"} mode`);
+        themeToggleBtn.innerHTML = `<span aria-hidden="true">${isNight ? "☀" : "☾"}</span> <span class="theme-label">${isNight ? "Day" : "Night"}</span>`;
+      }
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.content = isNight ? "#1D130F" : "#FAF4EB";
+    }
+
+    try {
+      const savedTheme = localStorage.getItem("delisse-original-theme");
+      if (savedTheme === "night" || savedTheme === "day") applyTheme(savedTheme);
+    } catch { /* ignore storage restrictions */ }
+
+    themeToggleBtn?.addEventListener("click", () => {
+      const nextTheme = document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night";
+      applyTheme(nextTheme);
+      try { localStorage.setItem("delisse-original-theme", nextTheme); } catch {}
+    });
+
+    // Mobile Navigation Toggle & Escape Handling
+    function closeMobileNav() {
+      if (!mobileNav?.classList.contains("open")) return;
+      mobileNav.classList.remove("open");
+      menuToggleBtn?.setAttribute("aria-expanded", "false");
+      menuToggleBtn?.setAttribute("aria-label", "Open navigation menu");
+      if (menuToggleBtn) menuToggleBtn.textContent = "☰";
+    }
+
+    menuToggleBtn?.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("open");
+      menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      menuToggleBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggleBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    mobileNav?.addEventListener("click", (e) => {
+      if (e.target.closest("a")) closeMobileNav();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCart();
+        closeMobileNav();
+      }
+    });
+
+    // Initial load & render
+    loadBag();
+    updateCartUI();
+    renderGrid();
+  </script>
+</body>
+</html>
