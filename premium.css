@@ -1197,6 +1197,74 @@ html[data-theme="night"] .scene-sun {
   .craft-card:hover { transform: translate3d(0, var(--craft-y, 0px), 0) scale(var(--craft-scale, 1)); }
 }
 
+/* ---------- Craft Card "View Menu" Hover / Click Overlay ---------- */
+.craft-card {
+  position: relative;
+}
+.craft-media {
+  position: relative;
+}
+.craft-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.craft-menu-pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: .55rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 229, .55);
+  background: rgba(58, 26, 13, .9);
+  color: #FFF7ED;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+  opacity: 0;
+  transform: translate(-50%, -42%);
+  transition: opacity .25s ease, transform .25s ease, background .2s ease;
+}
+.craft-card:hover .craft-menu-pill,
+.craft-card:focus-within .craft-menu-pill {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+@media (hover: none) {
+  .craft-menu-pill {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ---------- B2B Triangular Cup 50 ml Highlight ---------- */
+.b2b-cup-highlight {
+  margin: .95rem 0 1rem;
+  padding: .75rem .95rem;
+  border-radius: .75rem;
+  border: 1px dashed var(--tan);
+  background: color-mix(in srgb, var(--surface-soft) 75%, transparent);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.b2b-cup-highlight strong {
+  display: block;
+  color: var(--ink);
+  font-size: .88rem;
+  margin-bottom: .15rem;
+}
+
 /* ---------- Responsive Navbar, Footer & Mobile Ribbon Adjustments ---------- */
 @media (max-width: 1120px) {
   .site-header .nav-links { display: none !important; }
@@ -1225,8 +1293,13 @@ html[data-theme="night"] .scene-sun {
   .site-header .brand-seal { width: 2.45rem !important; height: 2.45rem !important; flex-basis: 2.45rem !important; }
   .site-header .wordmark { font-size: 1.05rem !important; }
   .site-header .brand-line { font-size: .41rem !important; letter-spacing: .09em !important; }
-  .site-header .menu-cta { display: none !important; }
-  .site-header .cart-button { padding: .38em .64em !important; font-size: 10px !important; }
+  .site-header .menu-cta {
+    display: inline-flex !important;
+    padding: .38em .64em !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+  .site-header .cart-button { padding: .38em .64em !important; font-size: 10px !important; white-space: nowrap !important; }
   .tiramisu-toggle .toggleWrapper { width: 48px; height: 26px; }
   .tiramisu-toggle .toggle { width: 19px; height: 19px; top: 2px; left: 2px; }
   .tiramisu-toggle .toggle svg { width: 11px; height: 11px; }
