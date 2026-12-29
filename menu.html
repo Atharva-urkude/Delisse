@@ -409,68 +409,117 @@
       transition: transform .25s ease, background .25s ease;
     }
 
-    /* Premium Classic vs. Flavour Segmented Switch (Replaces Brown & Yellow Circles) */
+    /* Tactile Classic vs. Flavour Buttons (Phone-first 44px+ tap targets) */
     .tier-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: .4rem;
-      padding: .28rem;
+      gap: .55rem;
+      padding: 0;
       margin-bottom: .75rem;
-      border-radius: .65rem;
-      border: 1px solid var(--line);
-      background: var(--page);
+      border: 0;
+      background: transparent;
     }
     .tier-tab {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: .35rem;
-      padding: .46rem .72rem;
-      border-radius: .46rem;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: .74rem;
+      min-height: 44px;
+      padding: .55rem .85rem;
+      border-radius: .65rem;
+      border: 1.5px solid var(--line);
+      background: var(--page);
+      color: var(--ink);
+      font-size: .78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 280ms cubic-bezier(.22,1,.36,1), color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--line) 80%, transparent);
+      transition: transform 160ms ease, background 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 160ms ease;
     }
-    .tier-tab strong { font-size: .8rem; font-variant-numeric: tabular-nums; }
-    .tier-tab:hover { color: var(--ink); background: color-mix(in srgb, var(--tan) 16%, transparent); }
+    .tier-tab strong { font-size: .84rem; font-variant-numeric: tabular-nums; }
+    .tier-tab:hover {
+      border-color: var(--tan);
+      background: var(--soft);
+    }
+    .tier-tab:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 80%, transparent);
+    }
     .tier-tab.is-active {
       background: #482515;
       color: #FFF7ED;
       border-color: #482515;
-      box-shadow: 0 4px 12px rgba(72, 37, 21, .22);
+      box-shadow: 0 3px 0 #261209;
     }
     .tier-tab.is-flavour.is-active {
       background: #7C292E;
       border-color: #7C292E;
       color: #FFF7ED;
+      box-shadow: 0 3px 0 #471418;
     }
-    html[data-theme="night"] .tier-tab.is-active { background: #E4C096; border-color: #E4C096; color: #26140C; }
-    html[data-theme="night"] .tier-tab.is-flavour.is-active { background: #C87166; border-color: #C87166; color: #FFF9F2; }
+    html[data-theme="night"] .tier-tab {
+      background: rgba(255, 245, 229, .06);
+      border-color: rgba(228, 192, 150, .35);
+      color: #F7ECDC;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, .35);
+    }
+    html[data-theme="night"] .tier-tab.is-active { background: #E4C096; border-color: #E4C096; color: #26140C; box-shadow: 0 3px 0 #9D7A52; }
+    html[data-theme="night"] .tier-tab.is-flavour.is-active { background: #C87166; border-color: #C87166; color: #FFF9F2; box-shadow: 0 3px 0 #7C3D35; }
 
-    /* Tin Size Selector for Celebration Tins */
+    /* Tactile Tin Size Selector Buttons (Celebration Tins) */
     .tin-matrix {
       display: grid;
-      gap: .45rem;
+      gap: .55rem;
       margin: 0 0 .75rem;
-      padding: .5rem;
-      border-radius: .7rem;
-      border: 1px solid var(--line);
-      background: var(--page);
+      padding: 0;
+      border: 0;
+      background: transparent;
     }
     .tin-row {
       display: flex; align-items: center; justify-content: space-between;
-      gap: .65rem; padding: .48rem .65rem; border-radius: .5rem;
-      border: 1px solid transparent; background: transparent; width: 100%; text-align: left;
-      cursor: pointer; transition: background .25s ease, border-color .25s ease;
+      gap: .65rem; min-height: 52px; padding: .6rem .85rem; border-radius: .7rem;
+      border: 1.5px solid var(--line); background: var(--page); width: 100%; text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--line) 80%, transparent);
+      transition: transform .16s ease, background .22s ease, border-color .22s ease, box-shadow .16s ease;
     }
-    .tin-row.is-selected { background: var(--soft); border-color: var(--tan); }
-    .tin-row-info strong { display: block; font-size: .82rem; color: var(--ink); }
+    .tin-row:hover { border-color: var(--tan); background: var(--soft); }
+    .tin-row:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 80%, transparent); }
+    .tin-row.is-selected {
+      background: var(--soft);
+      border-color: var(--cocoa);
+      box-shadow: 0 3px 0 var(--cocoa);
+    }
+    html[data-theme="night"] .tin-row {
+      background: rgba(255, 245, 229, .06);
+      border-color: rgba(228, 192, 150, .35);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, .35);
+    }
+    html[data-theme="night"] .tin-row.is-selected {
+      background: rgba(228, 192, 150, .16);
+      border-color: #E4C096;
+      box-shadow: 0 3px 0 #9D7A52;
+    }
+    .tin-row-info strong { display: block; font-size: .84rem; color: var(--ink); }
     .tin-row-info span { font-size: .72rem; color: var(--muted); font-style: italic; font-family: "Playfair Display", Georgia, serif; }
-    .tin-row-price { font-size: .84rem; font-weight: 800; color: var(--cocoa); white-space: nowrap; }
+    .tin-row-prices { text-align: right; white-space: nowrap; }
+    .tin-row-price { display: block; font-size: .88rem; font-weight: 800; color: var(--cocoa); }
+    .tin-row-subprice { display: block; font-size: .68rem; font-weight: 600; color: var(--muted); }
+    html[data-theme="night"] .tin-row-price { color: #E4C096; }
+    .card-size-pill {
+      display: inline-block;
+      margin-left: .4rem;
+      padding: .12rem .48rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--page);
+      color: var(--ink-soft);
+      font-size: .68rem;
+      font-weight: 700;
+      vertical-align: middle;
+      font-style: normal;
+      font-family: "DM Sans", sans-serif;
+    }
 
     /* Conditional Signature Flavour Panel (Visible ONLY when Flavour tier is active) */
     .flavour-panel {
@@ -1012,7 +1061,7 @@
         id: 2,
         name: "RECTANGULAR CUP",
         subtitle: "Signature velvety single-serve treat",
-        size: "Classic Portion",
+        size: "120 ml",
         classicPrice: 149,
         flavourPrice: 189,
         img: "./menu-rectangular-cup.jpg",
@@ -1022,7 +1071,7 @@
         id: 3,
         name: "TIRAMISÚ CUBES",
         subtitle: "Gingham ribbon sealed cube",
-        size: "Gifting Cube",
+        size: "200 ml",
         classicPrice: 249,
         flavourPrice: 329,
         img: "./product-150g.webp",
@@ -1032,7 +1081,7 @@
         id: 4,
         name: "TIRAMISÚ TUB",
         subtitle: "Sharing tub for two",
-        size: "Sharing Tub",
+        size: "400 ml",
         classicPrice: 499,
         flavourPrice: 549,
         img: "./menu-tiramisu-tub.jpg",
@@ -1042,11 +1091,11 @@
         id: 5,
         name: "CELEBRATION TINS",
         subtitle: "Keepsake celebration & large family tins",
-        size: "500 ml / 1200 ml",
+        size: "500 gm / 1.2 kg",
         img: "./menu-celebration-tins.jpg",
         variants: [
-          { id: "500ml", label: "Celebration Tin (500 ml)", desc: "Classic gingham & gold tin", classicPrice: 799, flavourPrice: 949 },
-          { id: "1200ml", label: "Large Tin (1200 ml)", desc: "Family & gathering centerpiece", classicPrice: 1699, flavourPrice: 1999 }
+          { id: "500gm", label: "Celebration Tin (500 gm)", desc: "Classic gingham & gold tin", classicPrice: 799, flavourPrice: 949 },
+          { id: "1200gm", label: "Large Tin (1.2 kg)", desc: "Family & gathering centerpiece", classicPrice: 1699, flavourPrice: 1999 }
         ],
         types: ["all", "veg", "non-veg"]
       },
@@ -1265,12 +1314,15 @@
             const isSel = cfg.variantId === v.id;
             const activeP = cfg.tier === "flavour" ? v.flavourPrice : v.classicPrice;
             return `
-            <button type="button" class="tin-row${isSel ? " is-selected" : ""}" data-select-variant="${p.id}" data-variant="${esc(v.id)}">
+            <button type="button" class="tin-row${isSel ? " is-selected" : ""}" data-select-variant="${p.id}" data-variant="${esc(v.id)}" aria-pressed="${isSel}">
               <div class="tin-row-info">
                 <strong>${esc(v.label)}</strong>
                 <span>${esc(v.desc)}</span>
               </div>
-              <span class="tin-row-price">₹${activeP.toLocaleString("en-IN")}</span>
+              <div class="tin-row-prices">
+                <span class="tin-row-price">₹${activeP.toLocaleString("en-IN")}</span>
+                <span class="tin-row-subprice">Classic ₹${v.classicPrice.toLocaleString("en-IN")} · Flavour ₹${v.flavourPrice.toLocaleString("en-IN")}</span>
+              </div>
             </button>`;
           }).join("")}
         </div>` : "";
@@ -1336,7 +1388,7 @@
           <div class="brochure-header-row">
             <div class="brochure-title-wrap">
               <h3>${esc(p.name)}</h3>
-              <p class="card-subtitle">${esc(p.subtitle)}</p>
+              <p class="card-subtitle">${esc(p.subtitle)} <span class="card-size-pill">${esc(p.size)}</span></p>
             </div>
             <span class="active-price-pill">₹${pricing.price.toLocaleString("en-IN")}</span>
           </div>
