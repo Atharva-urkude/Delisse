@@ -1225,42 +1225,60 @@ html[data-theme="night"] .scene-sun {
   flex-shrink: 0;
 }
 .craft-menu-pill {
-  position: static;
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .35rem;
   width: fit-content;
   margin: 0;
-  padding: .45rem 1rem;
+  padding: .48rem 1.08rem;
   border-radius: 999px;
-  border: 1.5px solid var(--cocoa);
-  background: var(--cocoa);
+  border: 1.5px solid #59181C;
+  background: linear-gradient(180deg, #A3363E 0%, #7C292E 52%, #59181C 100%);
   color: #FFF7ED;
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .09em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 3px 0 #261209;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 230, .48), 0 3px 0 #3D0E11, 0 6px 14px rgba(124, 41, 46, .28);
   transition: transform .18s ease, background .2s ease, box-shadow .18s ease;
+}
+.craft-menu-pill::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: -75%;
+  width: 55%;
+  height: 150%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, .42) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  animation: craft-pill-shine 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes craft-pill-shine {
+  0%, 55% { left: -75%; }
+  100% { left: 135%; }
 }
 .craft-card:hover .craft-menu-pill,
 .craft-card:focus-within .craft-menu-pill {
-  background: #7C292E;
-  border-color: #7C292E;
+  background: linear-gradient(180deg, #B54149 0%, #8C2D33 52%, #661C21 100%);
+  border-color: #661C21;
   transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 235, .6), 0 4px 0 #3D0E11, 0 10px 20px rgba(124, 41, 46, .38);
 }
 html[data-theme="night"] .craft-menu-pill {
-  background: #E4C096;
-  border-color: #E4C096;
-  color: #26140C;
-  box-shadow: 0 3px 0 #9D7A52;
+  background: linear-gradient(180deg, #A3363E 0%, #7C292E 52%, #59181C 100%);
+  border-color: #C87166;
+  color: #FFF7ED;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 230, .45), 0 3px 0 #3D0E11, 0 6px 16px rgba(0, 0, 0, .4);
 }
 html[data-theme="night"] .craft-card:hover .craft-menu-pill,
 html[data-theme="night"] .craft-card:focus-within .craft-menu-pill {
-  background: #FFF1DF;
-  border-color: #FFF1DF;
+  background: linear-gradient(180deg, #B54149 0%, #8C2D33 52%, #661C21 100%);
+  border-color: #E4C096;
 }
 
 /* ---------- B2B Triangular Cup 50 ml Highlight ---------- */
