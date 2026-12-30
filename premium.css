@@ -1211,41 +1211,56 @@ html[data-theme="night"] .scene-sun {
   color: inherit;
   text-decoration: none;
 }
+.craft-body-top {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .9rem;
+}
+.craft-body-top .craft-icon {
+  position: static !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+}
 .craft-menu-pill {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 3;
+  position: static;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .35rem;
-  padding: .55rem 1.15rem;
+  width: fit-content;
+  margin: 0;
+  padding: .45rem 1rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 245, 229, .55);
-  background: rgba(58, 26, 13, .9);
+  border: 1.5px solid var(--cocoa);
+  background: var(--cocoa);
   color: #FFF7ED;
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .09em;
   text-transform: uppercase;
   white-space: nowrap;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
-  opacity: 0;
-  transform: translate(-50%, -42%);
-  transition: opacity .25s ease, transform .25s ease, background .2s ease;
+  box-shadow: 0 3px 0 #261209;
+  transition: transform .18s ease, background .2s ease, box-shadow .18s ease;
 }
 .craft-card:hover .craft-menu-pill,
 .craft-card:focus-within .craft-menu-pill {
-  opacity: 1;
-  transform: translate(-50%, -50%);
+  background: #7C292E;
+  border-color: #7C292E;
+  transform: translateY(-2px);
 }
-@media (hover: none) {
-  .craft-menu-pill {
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
+html[data-theme="night"] .craft-menu-pill {
+  background: #E4C096;
+  border-color: #E4C096;
+  color: #26140C;
+  box-shadow: 0 3px 0 #9D7A52;
+}
+html[data-theme="night"] .craft-card:hover .craft-menu-pill,
+html[data-theme="night"] .craft-card:focus-within .craft-menu-pill {
+  background: #FFF1DF;
+  border-color: #FFF1DF;
 }
 
 /* ---------- B2B Triangular Cup 50 ml Highlight ---------- */
